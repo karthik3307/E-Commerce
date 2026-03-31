@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="card shadow-sm">
+        <div class="row g-0">
+
+            <!-- Image -->
+            <div class="col-md-4 text-center p-3">
+                <img src="{{ product.image.url }}"
+                     class="img-fluid rounded"
+                     alt="{{ product.name }}">
+            </div>
+
+            <!-- Text content (VERTICALLY CENTERED) -->
+            <div class="col-md-8 d-flex">
+                <div class="card-body d-flex flex-column justify-content-center">
+
+                    <h3 class="card-title mb-2">{{ product.name }}</h3>
+                    <p class="text-muted mb-2">{{ product.description }}</p>
+
+                    {% if product.is_sale %}
+                        <span class="badge bg-warning text-dark mb-2">Sale</span>
+                        <p class="fs-5">
+                            <strike class="text-muted">${{ product.price }}</strike>
+                            <span class="fw-bold text-success ms-2">
+                                ${{ product.sale_price }}
+                            </span>
+                        </p>
+                    {% else %}
+                        <p class="fs-5 fw-bold">${{ product.price }}</p>
+                    {% endif %}
+
+                    <p class="text-muted small">Product ID: {{ product.id }}</p>
+
+                    <!-- Quantity -->
+                    <div class="d-flex align-items-center mb-3">
+                        <label class="me-2">Quantity:</label>
+                        <select class="form-select w-auto" id="qty-cart">
+                             <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                            Home
+                        </a>
+                        <button class="btn btn-dark" id="add-cart" value="{{ product.id }}">
+                            Add To Cart
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+  
+        </div>
+    </div>
+
+</div>
+
+
+
+<br/><br/>
+
+<script>
+    // check if button pressed
+    $(document).on('click', '#add-cart', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_add' %}",
+            data: {
+                product_id: $('#add-cart').val(),
+                product_qty:$('#qty-cart option:selected').text(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function (json) {
+               console.log('SUCCESS:', json);
+               document.getElementById("cart_quantity").textContent = json.qty
+               location.reload();
+            },
+            error: function (xhr, errmsg, err) {
+               console.log('ERROR:', xhr.responseText);
+            }
+        });
+    });
+</script>
+
+{% endblock %}

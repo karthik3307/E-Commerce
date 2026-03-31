@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+ <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Categories</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">Choose Your Category Below....</p>
+                </div>
+            </div>
+        </header>
+
+         <div class="container">
+           <div class="row">
+             <center>
+               <div class="col-8">
+                 <br/><br/>
+<!--                 {{ categories }}-->
+                 {% for category in categories %}
+                   <h1><a href="{% url 'category' category %}">{{ category }}</a></h1>
+                 {% endfor %}
+<!--                 here we replace a category which not in single code that category is from categories the url has taken from
+                     navbar.html i.e is an programming books and marketing books urls both are same urls but take one url the single code
+                        category is an category.html-->
+
+    <br/><br/>  <br/><br/>  <br/><br/>  <br/><br/>  <br/><br/>  <br/><br/>  <br/><br/>
+               </div>
+             </center>
+           </div>
+         </div>
+{% endblock %}
